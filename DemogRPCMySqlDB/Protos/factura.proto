@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+option csharp_namespace = "DemogRPCMySqlDB";
+
+import "google/protobuf/empty.proto";
+
+package factura;
+
+// 1. Servicio gRPC
+service FacturaService {
+  rpc CrearFactura (CrearFacturaRequest) returns (FacturaReply);
+}
+
+message DetalleFacturaGrpc {
+  int32 producto_id = 1;
+  int32 cantidad = 2;
+  double precio_unitario = 3; // Usar double para decimales en protobuf
+}
+
+message CrearFacturaRequest {
+  int32 cliente_id = 1;
+  repeated DetalleFacturaGrpc detalles = 2; // repeated para listas
+}
+
+message FacturaReply {
+  int32 id = 1;
+  double total = 2;
+  // ... más campos
+}
